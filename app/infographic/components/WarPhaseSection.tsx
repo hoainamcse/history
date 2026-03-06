@@ -9,23 +9,22 @@ interface WarPhaseSectionProps {
 
 export default function WarPhaseSection({ phase }: WarPhaseSectionProps) {
   return (
-    <section className="bg-infographic-phase-bg py-8 md:py-14 px-4 paper-texture">
+    <section className="bg-infographic-phase-bg py-6 md:py-10 px-4 paper-texture">
       <div className="max-w-3xl mx-auto">
-        {/* Phase header */}
-        <div className="text-center mb-6">
-          <div className="text-infographic-accent text-sm mb-1">&#10048; &#10048; &#10048;</div>
-          <span className="font-(family-name:--font-playfair) inline-block bg-infographic-timeline text-infographic-paper text-xs font-bold px-4 py-1 rounded tracking-wider mb-2">
+        {/* Phase header - compact */}
+        <div className="text-center mb-4">
+          <span className="font-(family-name:--font-playfair) inline-block bg-infographic-timeline text-infographic-paper text-xs font-bold px-4 py-1 rounded tracking-wider mb-1">
             {phase.dateRange}
           </span>
-          <h2 className="font-(family-name:--font-playfair) text-xl md:text-2xl font-bold text-infographic-ink">
+          <h2 className="font-(family-name:--font-playfair) text-lg md:text-xl font-bold text-infographic-ink">
             {phase.title}
           </h2>
-          <div className="vintage-divider mx-auto max-w-32 mt-3" />
+          <div className="vintage-divider mx-auto max-w-24 mt-2" />
         </div>
 
         {/* US Strategy */}
         {phase.usStrategy && (
-          <div className="mb-6">
+          <div className="mb-4">
             <StrategyBadge strategy={phase.usStrategy} />
           </div>
         )}
@@ -38,11 +37,7 @@ export default function WarPhaseSection({ phase }: WarPhaseSectionProps) {
 
         {/* Key Events */}
         {phase.keyEvents.length > 0 && (
-          <div className="space-y-3">
-            <h3 className="font-(family-name:--font-playfair) font-bold text-infographic-ink text-sm uppercase tracking-wider flex items-center gap-2">
-              <span className="text-infographic-accent">&#9876;</span>
-              Sự kiện chính
-            </h3>
+          <div className="space-y-2">
             {phase.keyEvents.map((event) => (
               <KeyEventCard key={event.id} event={event} />
             ))}
